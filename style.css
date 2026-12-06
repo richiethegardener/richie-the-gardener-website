@@ -1,5 +1,3 @@
-
-
 header {
     position: relative;
     padding: 28px clamp(20px, 5vw, 72px) clamp(56px, 8vw, 104px);
@@ -166,7 +164,7 @@ nav a:focus-visible,
 
 h2,
 h3 {
-    color: #2E241D;
+    color: #6B5A3A;
 }
 
 .tracks-and-cover {
@@ -190,11 +188,12 @@ h3 {
 }
 
 
-ol a {
-    text-decoration: none;
-    color: #2E241D;
+.track-title {
+color: #6B5A3A;
     font-size: 17px;
     font-weight: 500;
+    font-family: Fraunces, serif;
+    letter-spacing: 0.02em;
 }
 
 .track-num {
@@ -204,18 +203,13 @@ ol a {
     width: 28px;
 }
 
-#tracklist li a {
-    font-size: 17px;
-    font-weight: 500;
-}
 
 #tracklist li {
     padding: 16px 0;
     border-bottom: 1px solid rgba(46, 36, 29, 0.18);
-    border-top: 1px solid rgba(46, 36, 29, 0.18);
     display: flex;
     gap: 20px;
-
+align-items: center
 }
 
 #tracklist ol {
@@ -223,7 +217,25 @@ ol a {
     padding: 0;
     margin: 0;
     align-self: stretch;
-    align-items: center
+    border-top: 1px solid rgba(46, 36, 29, 0.18);
+}
+
+.play  {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #6B5A3A;
+    border-radius: 999px;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    color: #6B5A3A;
+    box-shadow: 0 4px 10px rgba(36, 29, 24, 0.2);
+}
+
+.play:hover {
+    background-color: rgba(36, 29, 24, 0.05);
+    transform: scale(1.05);
 }
 
 
@@ -275,32 +287,16 @@ ol a {
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
-    mask-image: radial-gradient(ellipse at center, black 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, black 100%, transparent 100%);
 }
 
 #bio {
-    position: relative;
-    padding: 28px clamp(20px, 5vw, 72px) clamp(56px, 8vw, 104px);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    z-index: 0;
-    min-height: 100vh;
-    overflow: hidden;
-    color: white;
-    background-color: #1a1f2b;
+    background-color: #8A6A4F;
+        padding: 28px clamp(20px, 5vw, 72px) clamp(56px, 8vw, 104px);
 }
 
-#bio video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    filter: blur(14px) saturate(0.85);
-    transform: scale(1.1);
-}
+
+
 
 #bio h2 {
     color: #F1EBDF;
@@ -314,7 +310,7 @@ ol a {
     letter-spacing: 0.12em;
     line-height: 1.6;
     padding: 12px 0;
-    max-width: 60ch;
+    max-width: 85ch;
     text-align: justify;
     hyphens: auto;
 }
@@ -324,65 +320,211 @@ ol a {
     font-weight: bold;
 }
 
+/* ===== MERCH ===== */
+
 #merch {
-    background-color: #CDB78C;
+    background-color: #F1EBDF;
     padding: 28px clamp(20px, 5vw, 72px) clamp(56px, 8vw, 104px);
 }
 
-
-
 .all-items {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
 }
 
 .items {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
-
-.items > button {
-  border: none;
-  background: none;
-  padding: 0;
-  cursor: pointer;
+/* remove the default button look */
+.items>button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
 }
 
-.items > button img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;   
-  object-fit: cover;
-  display: block;
+.items>button img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 30px 60px -30px rgba(36, 29, 24, 0.5);
+    transition: transform 0.25s ease;
 }
 
-.items h3 { margin: 12px 0 4px; }
-.items p  { margin: 2px 0; }
-
-@media (max-width: 700px) {
-  .all-items { grid-template-columns: repeat(2, 1fr); }
+/* small lift on the photo when hovering */
+.items>button:hover img,
+.items>button:focus-visible img {
+    transform: translateY(-4px);
 }
 
- 
+.items h3 {
+    margin: 12px 0 4px;
+}
+
+.items p {
+    margin: 2px 0;
+}
+
+.items .price {
+    font-weight: 600;
+    margin-bottom: 16px;
+    /* space above the Shop button */
+}
+
+/* Shop button */
+.items>a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    /* pushes all buttons to the same line */
+    padding: 6px 12px;
+    color: #8A6A4F;
+    text-decoration: none;
+    border: 1px solid #8A6A4F;
+    border-radius: 999px;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.items>a:hover,
+.items>a:focus-visible {
+    transform: scale(1.03);
+    background-color: #8A6A4F;
+    color: #F1EBDF;
+}
+
+/* popovers (big images) */
 .items [popover] {
-  border: none;
-  padding: 0;
-  background: none;
+    border: none;
+    padding: 0;
+    background: none;
 }
 
 .items [popover]::backdrop {
-  background: rgb(0 0 0 / 0.6);
+    background: rgb(0 0 0 / 0.6);
 }
 
 .bigpic {
-  display: block;
-  max-width: 90vw;
-  max-height: 85vh;
-  width: auto;
-  height: auto;
+    display: block;
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
 }
 
+@media (max-width: 900px) {
+    .all-items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 
+@media (max-width: 480px) {
+    .all-items {
+        grid-template-columns: 1fr;
+    }
+}
 
+/* ===== LIVE SECTION ===== */
+
+#live {
+    position: relative;
+    z-index: 0;
+    padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 72px);
+    background: url("fotos/gardener.jpg") center / cover no-repeat;
+}
+
+/* dark layer between the photo and the text, for readability */
+#live::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(36, 29, 24, 0.55);
+}
+
+#live h2 {
+    margin: 0 0 32px;
+    color: #F1EBDF;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ----- the table ----- */
+
+.tour {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    color: #F1EBDF;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.tour th {
+    padding: 0 12px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: #F1EBDF;
+}
+
+.tour td {
+    padding: 10px 12px;
+}
+
+.tour td:first-child {
+    font-family: Fraunces, serif;
+    letter-spacing: 0.04em;
+    color: #F1EBDF;
+     white-space: nowrap;
+}
+
+/* the gap between the two groups of dates */
+.second-body tr:first-child td {
+    padding-top: 80px;
+}
+
+/* ----- the Tickets buttons ----- */
+
+.tour button {
+    appearance: none;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 13px;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+     white-space: nowrap;
+}
+
+.tour button:hover,
+.tour button:focus-visible {
+    transform: scale(1.03);
+    background-color: rgba(241, 235, 223, 0.12);
+}
+
+.tour button:focus-visible {
+    outline: 1px solid #F1EBDF;
+}
+
+@media (max-width: 600px) {
+    .tour {
+        letter-spacing: 0.04em;
+        font-size: 14px;
+    }
+
+    .tour th,
+    .tour td {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+}
